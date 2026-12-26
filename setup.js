@@ -1,4 +1,4 @@
-import { siteURL, exampleCode, makeForm, theme, codeService } from './finder.js'
+import { siteURL, exampleCode, makeForm, theme, codeService } from './finder.js?v=2'
 
 const byId = id => document.getElementById(id)
 const endpoint = new URL('./open.html', location.href)
@@ -50,6 +50,8 @@ function refresh(submit = false) {
 }
 
 byId('settings').oninput = () => refresh()
+byId('mode').onchange = () => refresh()
+window.addEventListener('pageshow', () => refresh())
 byId('settings').onsubmit = event => {
   event.preventDefault()
   refresh(true)
