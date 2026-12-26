@@ -71,7 +71,7 @@ export function makeForm(action, folder, style, hosted = false) {
     `  <input type="hidden" name="${name}" value="${escapeHTML(value)}">`).join('\n')
   return `<form method="${lookup ? 'post' : 'get'}" action="${escapeHTML(action)}" style="max-width:24rem;margin:1.5rem auto;text-align:left;font-family:inherit">
 ${hidden}
-  <h2 style="font-size:1.7em;line-height:1.2;margin:0 0 1em;overflow-wrap:anywhere">${escapeHTML(title)}</h2>
+  <h2 style="text-align:center;font-size:1.7em;line-height:1.2;margin:0 0 1em;overflow-wrap:anywhere">${escapeHTML(title)}</h2>
   <label style="display:block;font-size:16px;font-weight:600">Gallery code
     <input type="text" name="code" required maxlength="${lookup ? 64 : 100}" autocomplete="off" autocapitalize="none" spellcheck="false" style="display:block;box-sizing:border-box;width:100%;margin:8px 0 12px;padding:13px;border:1px solid #999;border-radius:6px;color:#182521;background:white;font:inherit;font-size:16px">
   </label>

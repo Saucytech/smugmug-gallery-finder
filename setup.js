@@ -1,4 +1,4 @@
-import { siteURL, exampleCode, makeForm, theme, codeService } from './finder.js?v=2'
+import { siteURL, exampleCode, makeForm, theme, codeService } from './finder.js?v=3'
 
 const byId = id => document.getElementById(id)
 const endpoint = new URL('./open.html', location.href)

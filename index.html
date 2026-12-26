@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Gallery Finder • Saucytech</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script type="module" src="setup.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="setup.js?v=3"></script>
 </head>
 <body>
   <header><strong><span class="mark" aria-hidden="true">✳</span> Saucytech</strong>
@@ -26,15 +26,15 @@
         </select>
         <div id="service" hidden>
           <label for="server">Your code service address</label>
-          <input id="server" type="url" placeholder="https://your-studio.vercel.app">
+          <input id="server" type="url" placeholder="Paste your Vercel project URL">
           <small>Use your own deployment. Store gallery links in its private settings. <a href="https://github.com/Saucytech/smugmug-gallery-finder#unlisted-galleries" target="_blank" rel="noopener">Setup guide ↗</a></small>
         </div>
         <div id="publicLinks">
         <label for="folder">Folder address</label>
-        <input id="folder" type="url" placeholder="https://studio.smugmug.com/Clients" required>
+        <input id="folder" type="url" placeholder="Paste your SmugMug folder URL" required>
         <small>Use the parent folder, or your site address for top-level galleries.</small>
         <label for="example">Example gallery link</label>
-        <input id="example" type="url" placeholder="https://studio.smugmug.com/Clients/Maple-24" required>
+        <input id="example" type="url" placeholder="Paste your public gallery URL" required>
         <small id="hint" aria-live="polite">Use a public example. The check compares URLs locally.</small>
         </div>
         <h2>Appearance</h2>
@@ -45,9 +45,9 @@
           <div><label for="color">Button color</label><input id="color" type="color" value="#185747"></div>
         </div>
         <label for="help">Help link (optional)</label>
-        <input id="help" type="url" placeholder="https://studio.smugmug.com/Contact">
+        <input id="help" type="url" placeholder="Paste your own contact page URL">
         <label for="retry">Your finder page on SmugMug (optional)</label>
-        <input id="retry" type="url" placeholder="https://studio.smugmug.com/Find">
+        <input id="retry" type="url" placeholder="Paste your gallery finder page URL">
         <small>Include this to generate a retry link for your 404 page.</small>
         <p id="error" role="alert"></p>
         <button class="primary">Generate HTML →</button>
