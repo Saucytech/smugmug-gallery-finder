@@ -19,12 +19,24 @@
     <div class="layout">
       <form id="settings" novalidate>
         <h2>Gallery links</h2>
+        <label for="mode">How clients find a gallery</label>
+        <select id="mode">
+          <option value="public">Public gallery URL name</option>
+          <option value="codes">Custom code for a full link or unlisted gallery</option>
+        </select>
+        <div id="service" hidden>
+          <label for="server">Your code service address</label>
+          <input id="server" type="url" placeholder="https://your-studio.vercel.app">
+          <small>Use your own deployment. Store gallery links in its private settings. <a href="https://github.com/Saucytech/smugmug-gallery-finder#unlisted-galleries" target="_blank" rel="noopener">Setup guide ↗</a></small>
+        </div>
+        <div id="publicLinks">
         <label for="folder">Folder address</label>
         <input id="folder" type="url" placeholder="https://studio.smugmug.com/Clients" required>
         <small>Use the parent folder, or your site address for top-level galleries.</small>
         <label for="example">Example gallery link</label>
         <input id="example" type="url" placeholder="https://studio.smugmug.com/Clients/Maple-24" required>
         <small id="hint" aria-live="polite">Use a public example. The check compares URLs locally.</small>
+        </div>
         <h2>Appearance</h2>
         <label for="title">Heading</label>
         <input id="title" value="Find your gallery" maxlength="65">
@@ -56,7 +68,7 @@
         </div>
       </section>
     </div>
-    <footer>Use gallery URL names only. SmugMug handles access. Codes travel in the URL through this host and may appear in logs and history. Never enter passwords or private share keys. <a href="https://github.com/Saucytech/smugmug-gallery-finder#host-your-own">Host your own ↗</a></footer>
+    <footer>SmugMug handles access. Public URL names travel through this host in the address bar. Custom codes go to your own service by POST. Never enter passwords or private links here. <a href="https://github.com/Saucytech/smugmug-gallery-finder#host-your-own">Host your own ↗</a></footer>
   </main>
 </body>
 </html>

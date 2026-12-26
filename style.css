@@ -1,4 +1,5 @@
 * {box-sizing:border-box}
+select {width:100%;padding:12px;background:white;border:1px solid #bbc5bf;border-radius:8px;color:inherit;font:inherit}
 :root {font:16px/1.5 system-ui,sans-serif;color:#182f28;background:#f6f5f0}
 body,h1,h2,p {margin:0}
 header,main {width:min(1120px,92%);margin:auto}

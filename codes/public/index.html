@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Find your gallery</title>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0;display:grid;place-items:center;min-height:100svh;background:#e5ece6;color:#182f28;font:16px/1.5 system-ui,sans-serif}
+    main {width:min(92%,420px);padding:clamp(22px,5vw,40px);background:white;border-radius:18px;box-shadow:0 12px 36px #14332510}
+    h1 {font:normal 2.25rem/1.1 Georgia,serif;letter-spacing:-.04em;margin:0 0 24px}
+    label {font-weight:600}
+    input,button {width:100%;font:inherit;padding:14px;border-radius:8px}
+    input {margin:8px 0 14px;border:1px solid #87968e}
+    button {background:#185747;color:white;border:0;cursor:pointer;font-weight:600}
+    p {margin:0 0 18px;color:#8c351e}
+    :focus-visible {outline:3px solid #3878cb;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Find your gallery</h1>
+    <p id="message" role="alert" hidden></p>
+    <form method="post" action="/api/open">
+      <label for="code">Gallery code</label>
+      <input id="code" name="code" required maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button>Open my gallery</button>
+    </form>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search)
+    if (params.has('retry') || params.has('unavailable')) {
+      const message = document.getElementById('message')
+      message.textContent = params.has('retry')
+        ? 'Check your code and try again. If you still need help, contact your photographer.'
+        : 'The finder is unavailable. Ask your photographer for a direct link.'
+      message.hidden = false
+      document.getElementById('code').focus()
+    }
+  </script>
+</body>
+</html>

@@ -51,20 +51,29 @@ export function theme(fields) {
   return {title, button, color, help}
 }
 
+export function codeService(value) {
+  const raw = value.trim()
+  if (!/^https:\/\/[a-z0-9][a-z0-9-]*\.vercel\.app\/?$/i.test(raw)) {
+    throw Error('Paste the HTTPS home address of your own Vercel project, without a path or code.')
+  }
+  return new URL(raw).origin
+}
+
 export function makeForm(action, folder, style, hosted = false) {
   const {title, button, color, help} = style
   const channels = color.slice(1).match(/../g).map(hex => parseInt(hex, 16) / 255)
     .map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
   const [r, g, b] = channels
   const ink = r * 0.2126 + g * 0.7152 + b * 0.0722 > 0.179 ? '#000' : '#fff'
-  const settings = hosted ? {folder,...style} : {folder}
+  const lookup = folder === null
+  const settings = lookup ? {} : hosted ? {folder,...style} : {folder}
   const hidden = Object.entries(settings).map(([name, value]) =>
     `  <input type="hidden" name="${name}" value="${escapeHTML(value)}">`).join('\n')
-  return `<form method="get" action="${escapeHTML(action)}" style="max-width:24rem;margin:1.5rem auto;text-align:left;font-family:inherit">
+  return `<form method="${lookup ? 'post' : 'get'}" action="${escapeHTML(action)}" style="max-width:24rem;margin:1.5rem auto;text-align:left;font-family:inherit">
 ${hidden}
   <h2 style="font-size:1.7em;line-height:1.2;margin:0 0 1em;overflow-wrap:anywhere">${escapeHTML(title)}</h2>
   <label style="display:block;font-size:16px;font-weight:600">Gallery code
-    <input type="text" name="code" required maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" style="display:block;box-sizing:border-box;width:100%;margin:8px 0 12px;padding:13px;border:1px solid #999;border-radius:6px;color:#182521;background:white;font:inherit;font-size:16px">
+    <input type="text" name="code" required maxlength="${lookup ? 64 : 100}" autocomplete="off" autocapitalize="none" spellcheck="false" style="display:block;box-sizing:border-box;width:100%;margin:8px 0 12px;padding:13px;border:1px solid #999;border-radius:6px;color:#182521;background:white;font:inherit;font-size:16px">
   </label>
   <button type="submit" style="display:block;width:100%;border:0;border-radius:6px;background:${color};color:${ink};font:inherit;font-weight:600;padding:14px;cursor:pointer;overflow-wrap:anywhere">${escapeHTML(button)}</button>
   ${help ? `<a href="${escapeHTML(help)}" style="display:inline-block;margin-top:16px;text-decoration:underline">Need help?</a>` : ''}

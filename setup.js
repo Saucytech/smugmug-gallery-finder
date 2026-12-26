@@ -1,4 +1,4 @@
-import { siteURL, exampleCode, makeForm, theme } from './finder.js'
+import { siteURL, exampleCode, makeForm, theme, codeService } from './finder.js'
 
 const byId = id => document.getElementById(id)
 const endpoint = new URL('./open.html', location.href)
@@ -11,29 +11,36 @@ function refresh(submit = false) {
   const style = theme(new URLSearchParams({
     title: get('title'), button: get('button'), color: get('color')
   }))
-  byId('preview').innerHTML = makeForm('', '', style)
-  byId('sample').textContent = 'Enter a folder and example to see the destination.'
+  const custom = get('mode') === 'codes'
+  byId('publicLinks').hidden = custom
+  byId('service').hidden = !custom
+  byId('preview').innerHTML = makeForm('', custom ? null : '', style)
+  byId('sample').textContent = custom
+    ? 'Test a code on the installed form. The preview keeps your code on this page.'
+    : 'Enter a folder and example to see the destination.'
   try {
-    if (!submit && (!get('folder') || !get('example'))) return
-    const folder = siteURL(get('folder'))
-    const code = exampleCode(folder, get('example'))
-    byId('sample').textContent = 'Code “' + code + '” opens ' + folder + code
+    if (!submit && (custom ? !get('server') : !get('folder') || !get('example'))) return
+    const folder = custom ? null : siteURL(get('folder'))
+    const server = custom ? codeService(get('server')) : ''
+    const code = custom ? '' : exampleCode(folder, get('example'))
+    if (!custom) byId('sample').textContent = 'Code “' + code + '” opens ' + folder + code
     if (get('help')) style.help = siteURL(get('help')).slice(0, -1)
     const retry = get('retry') && siteURL(get('retry')).slice(0, -1)
+    const site = folder || style.help || retry
     for (const link of [style.help, retry]) {
-      if (link && new URL(link).origin !== new URL(folder).origin) {
+      if (link && new URL(link).origin !== new URL(site).origin) {
         throw Error('Keep help and retry links on the same site as the folder.')
       }
     }
-    const html = makeForm(endpoint.href, folder, style)
+    const html = makeForm(custom ? server + '/api/open' : endpoint.href, folder, style)
     byId('preview').innerHTML = html
     byId('preview').querySelector('input[name="code"]').value = code
     if (!submit) return
     byId('code').value = html
     byId('fallback').hidden = !retry
     byId('back').value = retry ? `<a href="${retry}">Try again</a>` : ''
-    const link = new URL(endpoint)
-    link.search = new URLSearchParams({folder, ...style})
+    const link = new URL(server || endpoint)
+    if (!custom) link.search = new URLSearchParams({folder, ...style})
     byId('standalone').href = link.href
     byId('output').hidden = false
     byId('output').scrollIntoView({block:'nearest'})
@@ -49,6 +56,10 @@ byId('settings').onsubmit = event => {
 }
 byId('preview').onsubmit = event => {
   event.preventDefault()
+  if (get('mode') === 'codes') {
+    byId('sample').textContent = 'Use the standalone finder or the published form to test your code.'
+    return
+  }
   const data = new FormData(event.target)
   try {
     if (!data.get('folder')) throw Error('Complete your gallery links first.')
