@@ -2,7 +2,7 @@
 
 [**Build your form**](https://saucytech.github.io/smugmug-gallery-finder/) · [Use this template](https://github.com/Saucytech/smugmug-gallery-finder/generate)
 
-Give clients one place to enter a gallery code. Paste a plain HTML form on your SmugMug site. A small static page reads the code and opens the matching URL. SmugMug controls viewing, downloads and passwords. No API credentials, database, analytics scripts or build step.
+Give clients one place to enter a gallery code. Paste a plain HTML Content Block on your SmugMug site. A small static page reads the code and opens the matching URL. SmugMug controls viewing, downloads and passwords. No API credentials, database, analytics scripts or build step.
 
 ## Will it work for my galleries?
 
