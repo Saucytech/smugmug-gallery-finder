@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Gallery Finder • Saucytech</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="setup.js"></script>
+</head>
+<body>
+  <header><strong><span class="mark" aria-hidden="true">✳</span> Saucytech</strong>
+    <a href="https://github.com/Saucytech/smugmug-gallery-finder">GitHub ↗</a>
+  </header>
+  <main>
+    <h1>Gallery Finder</h1>
+    <p>Make a gallery code form for your SmugMug site.</p>
+    <noscript>Enable JavaScript to create your form.</noscript>
+    <div class="layout">
+      <form id="settings" novalidate>
+        <h2>Gallery links</h2>
+        <label for="folder">Folder address</label>
+        <input id="folder" type="url" placeholder="https://studio.smugmug.com/Clients" required>
+        <small>Use the parent folder, or your site address for top-level galleries.</small>
+        <label for="example">Example gallery link</label>
+        <input id="example" type="url" placeholder="https://studio.smugmug.com/Clients/Maple-24" required>
+        <small id="hint" aria-live="polite">Use a public example. The check compares URLs locally.</small>
+        <h2>Appearance</h2>
+        <label for="title">Heading</label>
+        <input id="title" value="Find your gallery" maxlength="65">
+        <div class="pair">
+          <div><label for="button">Button text</label><input id="button" maxlength="40" value="Open my gallery"></div>
+          <div><label for="color">Button color</label><input id="color" type="color" value="#185747"></div>
+        </div>
+        <label for="help">Help link (optional)</label>
+        <input id="help" type="url" placeholder="https://studio.smugmug.com/Contact">
+        <label for="retry">Your finder page on SmugMug (optional)</label>
+        <input id="retry" type="url" placeholder="https://studio.smugmug.com/Find">
+        <small>Include this to generate a retry link for your 404 page.</small>
+        <p id="error" role="alert"></p>
+        <button class="primary">Generate HTML →</button>
+      </form>
+      <section>
+        <div class="bar"><h2>Live preview</h2><button id="size" aria-pressed="false">Phone view</button></div>
+        <div class="stage"><div id="preview"></div></div>
+        <p id="sample">Enter a folder and example to see the destination.</p>
+        <div id="output" hidden>
+          <h2>Install on SmugMug</h2>
+          <p>On your new page, choose Customize Design and add an HTML block to This Page Only. Paste the form, publish, then test as a visitor.</p>
+          <label for="code">Form HTML</label><textarea id="code" readonly rows="5"></textarea>
+          <button class="primary" id="copy">Copy form</button>
+          <div id="fallback" hidden><label for="back">404 page HTML</label><textarea id="back" rows="2" readonly></textarea><button id="copyBack">Copy retry link</button></div>
+          <p role="status" id="status"></p>
+          <a id="standalone" target="_blank" rel="noopener noreferrer">Open standalone finder ↗</a>
+          <small>If your editor removes the form, add this link to your site menu.</small>
+        </div>
+      </section>
+    </div>
+    <footer>Use gallery URL names only. SmugMug handles access. Codes travel in the URL through this host and may appear in logs and history. Never enter passwords or private share keys. <a href="https://github.com/Saucytech/smugmug-gallery-finder#host-your-own">Host your own ↗</a></footer>
+  </main>
+</body>
+</html>
